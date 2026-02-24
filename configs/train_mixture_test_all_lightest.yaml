@@ -1,0 +1,45 @@
+BACKBONE:
+  MODEL_TYPE: "mobilenetv2"
+  OUT_CHANNELS: 128
+  DROP_PATH: 0.3
+BRIDGEDEPTH:
+  ENCODER_VIT: "vitl"
+  RECURRENT_LOSS_WEIGHT: 1.0
+  RECURRENT_LOSS_GAMMA: 0.8
+  COMPILE: False
+  ALLOW_TF32: True
+DPN:
+  MAX_DISP: 480
+  NUM_PROPOSALS: 2
+NMP:
+  NUM_PROP_LAYERS: 3
+  REFINE_WINDOW_SIZE: 4
+  ADAPTIVE_TOKEN_PRUNING: True
+  TOKEN_PRUNE_COVERAGE: 0.92
+  TOKEN_PRUNE_PERCENTILE: 0.9
+  TOKEN_PRUNE_MIN: 2
+  ALIGN_CHANNEL_RATIO: 0.5
+  ALIGN_REFINE_CHANNEL_RATIO: 0.5
+  NUM_REFINE_LAYERS: 3
+DATASETS:
+  TRAIN: ("sceneflow", "fsd", "sintel_stereo", "crestereo", "in_stereo2k", "falling_things", "vkitti2")
+  MUL: (15, 1, 100, 3, 100, 8, 30)
+  TEST: ("kitti_2012_trainval", "kitti_2015_trainval", "eth3d", "middlebury_Q")
+  CROP_SIZE: [480, 640]
+TEST:
+  EVAL_THRESH: (['3.0'], ['3.0'], ['1.0'], ['2.0'])
+  EVAL_MAX_DISP: [null, null, null, 1000]
+  EVAL_ONLY_VALID: (True, True, True, False)
+  EVAL_PROP: (True, True, True, True)
+SOLVER:
+  # NO_RESUME_OPTIMIZER: True
+  IMS_PER_BATCH: 32
+  MAX_ITER: 1600000
+  CHECKPOINT_PERIOD: 10000
+  MAX_DISP: 480
+  BASE_LR: 0.0001
+  BASE_LR_END: 0.00001
+  GRAD_CLIP: 0.1
+  LOSS_WEIGHTS: [1.0, 1.0, 1.0, 1.4, 1.4, 1.4, 1.6, 2.0]
+DATALOADER:
+  NUM_WORKERS: 16

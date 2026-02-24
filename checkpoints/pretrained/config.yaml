@@ -1,0 +1,135 @@
+BACKBONE:
+  DROP_PATH: 0.3
+  MODEL_TYPE: mobilenetv2
+  NORM_FN: instance
+  OUT_CHANNELS: 128
+  WEIGHT_URL: ''
+BRIDGEDEPTH:
+  ALLOW_TF32: true
+  COMPILE: false
+  CUDA_STREAM_OVERLAP: false
+  ENCODER_VIT: vitl
+  RECURRENT_LOSS_GAMMA: 0.8
+  RECURRENT_LOSS_WEIGHT: 1.0
+CUDNN_BENCHMARK: true
+DATALOADER:
+  NUM_WORKERS: 16
+DATASETS:
+  CROP_SIZE:
+  - 480
+  - 640
+  DIVIS_BY: 16
+  DO_FLIP: false
+  IMG_GAMMA: null
+  MUL:
+  - 15
+  - 1
+  - 100
+  - 3
+  - 100
+  - 8
+  - 30
+  SATURATION_RANGE:
+  - 0
+  - 1.4
+  SPATIAL_SCALE:
+  - -0.2
+  - 0.4
+  TEST:
+  - kitti_2012_trainval
+  - kitti_2015_trainval
+  - eth3d
+  - middlebury_Q
+  TRAIN:
+  - sceneflow
+  - fsd
+  - sintel_stereo
+  - crestereo
+  - in_stereo2k
+  - falling_things
+  - vkitti2
+  YJITTER: false
+DPN:
+  CONTEXT_DIM: 64
+  COST_GROUP: 4
+  MAX_DISP: 416
+  NUM_PROPOSALS: 2
+GLOBAL:
+  HACK: 1.0
+NMP:
+  ADAPTIVE_TOKEN_PRUNING: true
+  ALIGN_CHANNEL_RATIO: 0.5
+  ALIGN_REFINE_CHANNEL_RATIO: 0.75
+  ATTN_DROP: 0.0
+  DROPOUT: 0.0
+  DROP_PATH: 0.0
+  INFER_EMBED_DIM: 128
+  INFER_N_HEADS: 4
+  MLP_RATIO: 4
+  NUM_INFER_LAYERS: 5
+  NUM_PROP_LAYERS: 5
+  NUM_REFINE_LAYERS: 5
+  PROJ_DROP: 0.0
+  PROP_EMBED_DIM: 128
+  PROP_N_HEADS: 4
+  REFINE_WINDOW_SIZE: 4
+  RETURN_INTERMEDIATE: true
+  SPLIT_SIZE: 1
+  TOKEN_PRUNE_COVERAGE: 0.92
+  TOKEN_PRUNE_MIN: 2
+  TOKEN_PRUNE_PERCENTILE: 0.9
+  WINDOW_SIZE: 6
+SEED: 326
+SOLVER:
+  AMP: false
+  AMP_DTYPE: bf16
+  AUX_LOSS: true
+  BACKBONE_WEIGHT_DECAY: 1.0e-05
+  BASE_LR: 0.0001
+  BASE_LR_END: 1.0e-05
+  CHECKPOINT_PERIOD: 10000
+  GRAD_CLIP: 0.1
+  IMS_PER_BATCH: 32
+  LATEST_CHECKPOINT_PERIOD: 1000
+  LOSS_TYPE: L1
+  LOSS_WEIGHTS:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.4
+  - 1.4
+  - 1.4
+  - 1.4
+  - 1.6
+  - 2.0
+  - 2.0
+  MAX_DISP: 416
+  MAX_ITER: 1600000
+  NO_RESUME_OPTIMIZER: false
+  RESUME: checkpoints/mixture_test_all_ligtest_continue/step_020000.pth
+  STRICT_RESUME: true
+  WEIGHT_DECAY: 1.0e-05
+  WEIGHT_DECAY_NORM: 1.0e-05
+TEST:
+  EVAL_MAX_DISP:
+  - null
+  - null
+  - null
+  - 1000
+  EVAL_ONLY_VALID:
+  - true
+  - true
+  - true
+  - false
+  EVAL_PERIOD: 20000
+  EVAL_PROP:
+  - true
+  - true
+  - true
+  - true
+  EVAL_THRESH:
+  - - '3.0'
+  - - '3.0'
+  - - '1.0'
+  - - '2.0'
+VERSION: 2
